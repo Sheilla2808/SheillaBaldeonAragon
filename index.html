@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheilla Baldeón Aragón</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber-50: #FAEEDA;
+    --amber-100: #FAC775;
+    --amber-200: #EF9F27;
+    --amber-400: #BA7517;
+    --amber-600: #854F0B;
+    --amber-800: #633806;
+    --amber-900: #412402;
+    --gray-50: #F7F5F0;
+    --gray-100: #EDEBE4;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --text-primary: #1A1917;
+    --text-secondary: #5F5E5A;
+    --text-muted: #888780;
+    --border: rgba(60,56,42,0.12);
+    --border-mid: rgba(60,56,42,0.22);
+    --radius-md: 8px;
+    --radius-lg: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --gray-50: #1E1C18;
+      --gray-100: #28261F;
+      --text-primary: #F0EDE6;
+      --text-secondary: #B4B2A9;
+      --text-muted: #888780;
+      --border: rgba(240,237,230,0.1);
+      --border-mid: rgba(240,237,230,0.18);
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--gray-50);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: var(--gray-50);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-name { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .nav-right { display: flex; align-items: center; gap: 2rem; }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--text-secondary); transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text-primary); }
+  .lang-toggle { display: flex; gap: 5px; }
+  .lang-btn {
+    font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; cursor: pointer;
+    border: 0.5px solid var(--border-mid); background: transparent; color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--amber-600); color: var(--amber-50);
+    border-color: var(--amber-600);
+  }
+
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2.5rem 4rem;
+    display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--amber-600); background: var(--amber-50);
+    padding: 4px 12px; border-radius: 99px; margin-bottom: 1.25rem;
+    border: 0.5px solid var(--amber-100);
+  }
+  .hero h1 {
+    font-size: 40px; font-weight: 400; line-height: 1.18;
+    color: var(--text-primary); margin-bottom: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--amber-600); }
+  .hero-lead {
+    font-size: 15px; color: var(--text-secondary); line-height: 1.8;
+    max-width: 430px; margin-bottom: 2rem;
+  }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-main {
+    font-size: 13px; font-weight: 500; padding: 10px 20px;
+    border-radius: var(--radius-md); cursor: pointer;
+    background: var(--amber-600); color: var(--amber-50); border: none;
+    transition: background 0.15s;
+  }
+  .cta-main:hover { background: var(--amber-800); }
+  .cta-ghost {
+    font-size: 13px; padding: 10px 20px;
+    border-radius: var(--radius-md); cursor: pointer;
+    background: transparent; color: var(--text-secondary);
+    border: 0.5px solid var(--border-mid); transition: border-color 0.15s;
+  }
+  .cta-ghost:hover { border-color: var(--amber-200); color: var(--text-primary); }
+  .avatar {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: var(--amber-50); border: 0.5px solid var(--amber-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; font-weight: 400; color: var(--amber-600);
+    flex-shrink: 0; letter-spacing: -0.02em;
+  }
+
+  .divider { border: none; border-top: 0.5px solid var(--border); }
+  .section { max-width: 900px; margin: 0 auto; padding: 3.5rem 2.5rem; }
+  .sec-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1.25rem;
+  }
+  .sec-title { font-size: 22px; font-weight: 400; color: var(--text-primary); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .sec-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 2rem; }
+
+  .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .exp-card {
+    background: var(--gray-100);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.25rem;
+    transition: border-color 0.15s;
+  }
+  .exp-card:hover { border-color: var(--amber-200); }
+  .exp-icon { font-size: 22px; margin-bottom: 10px; }
+  .exp-name { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 5px; }
+  .exp-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  .timeline { display: flex; flex-direction: column; }
+  .tl-row {
+    display: grid; grid-template-columns: 110px 1fr;
+    gap: 1.5rem; padding: 1.25rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-year { font-size: 12px; color: var(--text-muted); padding-top: 2px; line-height: 1.5; }
+  .tl-org { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .tl-role { font-size: 12px; color: var(--amber-600); margin-bottom: 5px; }
+  .tl-note { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  .writing-list { display: flex; flex-direction: column; gap: 10px; }
+  .w-card {
+    background: var(--gray-100); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    transition: border-color 0.15s;
+  }
+  .w-card:hover { border-color: var(--amber-200); }
+  .w-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+  .w-meta { font-size: 12px; color: var(--text-muted); }
+  .w-tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 99px; flex-shrink: 0; margin-top: 2px;
+    background: var(--amber-50); color: var(--amber-600);
+    border: 0.5px solid var(--amber-100);
+  }
+
+  .contact-strip {
+    background: var(--amber-50); border: 0.5px solid var(--amber-100);
+    border-radius: var(--radius-lg); padding: 2.25rem 2rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+  }
+  .ct-title { font-size: 20px; font-weight: 400; color: var(--amber-900); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .ct-sub { font-size: 13px; color: var(--amber-600); line-height: 1.65; }
+  .ct-links { display: flex; gap: 10px; flex-shrink: 0; }
+  .ct-link {
+    width: 42px; height: 42px; border-radius: var(--radius-md);
+    background: white; border: 0.5px solid var(--amber-200);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--amber-600); cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .ct-link:hover { border-color: var(--amber-600); color: var(--amber-800); }
+  .ct-link svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  footer {
+    border-top: 0.5px solid var(--border);
+    max-width: 900px; margin: 0 auto;
+    padding: 1.5rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer span { font-size: 12px; color: var(--text-muted); }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem 2.5rem; }
+    .avatar { width: 90px; height: 90px; font-size: 28px; order: -1; }
+    .hero h1 { font-size: 28px; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .section { padding: 2.5rem 1.5rem; }
+    .contact-strip { flex-direction: column; }
+    footer { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Sheilla Baldeón Aragón</span>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#expertise" id="nav-about">About</a></li>
+      <li><a href="#experience" id="nav-work">Experience</a></li>
+      <li><a href="#writing" id="nav-writing">Writing</a></li>
+      <li><a href="#contact" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow" id="hero-tag">Research &amp; Policy · Geneva</span>
+    <h1 id="hero-h1">Connecting <em>evidence</em><br>to decisions that<br>matter.</h1>
+    <p class="hero-lead" id="hero-lead">I work at the intersection of climate, data, and sustainable development — helping institutions turn research into action across the Global South and the UN system.</p>
+    <div class="hero-ctas">
+      <a href="#experience"><button class="cta-main" id="cta1">View my work</button></a>
+      <a href="#" download><button class="cta-ghost" id="cta2">Download CV</button></a>
+    </div>
+  </div>
+  <div class="avatar">SB</div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="expertise">
+  <p class="sec-label" id="lbl-exp">What I bring</p>
+  <h2 class="sec-title" id="sec-exp-title">Areas of expertise</h2>
+  <p class="sec-sub" id="sec-exp-sub">Ten years across national governments, UN agencies, and civil society — spanning four continents and three languages.</p>
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <div class="exp-icon">🏛️</div>
+      <div class="exp-name" id="e1-name">Government perspective</div>
+      <div class="exp-desc" id="e1-desc">Led technical cooperation &amp; bilateral negotiations at Peru's national level — translating policy into institutional action.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🌐</div>
+      <div class="exp-name" id="e2-name">UN system perspective</div>
+      <div class="exp-desc" id="e2-desc">Programme officer at WMO, UN DESA, and the Collaborative — navigating multilateral mandates and inter-agency dynamics from the inside.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🤝</div>
+      <div class="exp-name" id="e3-name">Donor &amp; partnership lens</div>
+      <div class="exp-desc" id="e3-desc">Mobilised ~USD 4M through 32 bilateral agreements with FAO, WTO, EU, and APEC — building the case that funders say yes to.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🌿</div>
+      <div class="exp-name" id="e4-name">Climate &amp; resilience</div>
+      <div class="exp-desc" id="e4-desc">Climate services, humanitarian policy, and disaster risk reduction — from Peru's national emergency system to WMO's Latin America programme.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">📊</div>
+      <div class="exp-name" id="e5-name">Data &amp; evidence</div>
+      <div class="exp-desc" id="e5-desc">Citizen data, statistical frameworks, and policy analysis — turning complex datasets into decisions that hold up under scrutiny.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">📋</div>
+      <div class="exp-name" id="e6-name">Project management</div>
+      <div class="exp-desc" id="e6-desc">End-to-end delivery across multi-country programmes — workplans, consultant management, workshops, and reporting under tight UN timelines.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="experience">
+  <p class="sec-label" id="lbl-timeline">Experience</p>
+  <h2 class="sec-title" id="sec-timeline-title">Where I've worked</h2>
+  <div class="timeline">
+    <div class="tl-row">
+      <span class="tl-year">2025 – now</span>
+      <div>
+        <div class="tl-org">Collaborative on Citizen Data · ODW / UNSD / UN Women</div>
+        <div class="tl-role" id="r1">Research &amp; Policy Analyst</div>
+        <div class="tl-note" id="n1">Global citizen data platform feasibility, capacity building in Nepal, Colombia &amp; Malawi, CDI Working Group co-facilitation, Global Data Festival Nairobi.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <span class="tl-year">2024 – 2025</span>
+      <div>
+        <div class="tl-org">UN DESA</div>
+        <div class="tl-role" id="r2">Individual Contractor (Officer-in-Charge)</div>
+        <div class="tl-note" id="n2">CLEWs integrated assessment modelling, OIC responsibilities across programme workstreams.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <span class="tl-year">2021 – 2024</span>
+      <div>
+        <div class="tl-org">WMO — World Meteorological Organization</div>
+        <div class="tl-role" id="r3">Programme Officer P2 · Marine &amp; Applied Climate Services</div>
+        <div class="tl-note" id="n3">Regional coordination across Latin America &amp; Caribbean; partnerships with OLADE, CEPAL, UNIDO; inaugural WMO Climate &amp; Energy Newsletter.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <span class="tl-year">2016 – 2021</span>
+      <div>
+        <div class="tl-org">SANIPES · National Fisheries Health Agency, Peru</div>
+        <div class="tl-role" id="r4">Chief, Technical Cooperation Unit</div>
+        <div class="tl-note" id="n4">32 bilateral cooperation agreements generating ~USD 4M · Partners: FAO, WTO, EU, UNDP, APEC.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <span class="tl-year">2013 – 2015</span>
+      <div>
+        <div class="tl-org">INDECI · National Emergency Management, Peru</div>
+        <div class="tl-role" id="r5">Administrator, International Cooperation &amp; Affairs</div>
+        <div class="tl-note" id="n5">Coordinated international humanitarian assistance within Peru's National Humanitarian Network with IOM, ICRC, WFP, OCHA, UNICEF, and FAO.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="writing">
+  <p class="sec-label" id="lbl-writing">Writing &amp; research</p>
+  <h2 class="sec-title" id="sec-writing-title">Selected outputs</h2>
+  <p class="sec-sub" id="sec-writing-sub">Reports, case studies, and editorial pieces through UN agencies and international channels.</p>
+  <div class="writing-list">
+    <div class="w-card">
+      <div>
+        <div class="w-title" id="w1">Citizen data in the age of AI — Day 0 event, Global Data Festival</div>
+        <div class="w-meta">Nairobi · June 2026</div>
+      </div>
+      <span class="w-tag" id="w1t">Event</span>
+    </div>
+    <div class="w-card">
+      <div>
+        <div class="w-title" id="w2">Eight country case studies on citizen data — Bangladesh, Colombia, Ethiopia, Mexico, Nepal, Philippines, Senegal, UK</div>
+        <div class="w-meta">Collaborative on Citizen Data · 2025–2026</div>
+      </div>
+      <span class="w-tag" id="w2t">Research</span>
+    </div>
+    <div class="w-card">
+      <div>
+        <div class="w-title" id="w3">WMO Climate &amp; Energy Newsletter — inaugural edition</div>
+        <div class="w-meta">WMO · 2023</div>
+      </div>
+      <span class="w-tag" id="w3t">Editorial</span>
+    </div>
+    <div class="w-card">
+      <div>
+        <div class="w-title" id="w4">Peer review — UNEP GEO-7 &amp; UN World Ocean Assessment III</div>
+        <div class="w-meta">UNEP / UN · 2022–2024</div>
+      </div>
+      <span class="w-tag" id="w4t">Review</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="contact">
+  <div class="contact-strip">
+    <div>
+      <div class="ct-title" id="ct-title">Let's work together</div>
+      <p class="ct-sub" id="ct-sub">Open to consulting, research collaborations, and full-time roles.<br>Based in Geneva · Available globally · English · Español · Français</p>
+    </div>
+    <div class="ct-links">
+      <a class="ct-link" href="mailto:your@email.com" title="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      </a>
+      <a class="ct-link" href="https://linkedin.com/in/yourprofile" target="_blank" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg>
+      </a>
+      <a class="ct-link" href="#" title="Download CV">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M3 19h18"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="foot-copy">© 2026 Sheilla Baldeón Aragón</span>
+  <span id="foot-loc">Geneva, Switzerland</span>
+</footer>
+
+<script>
+const txt = {
+  en: {
+    navAbout:'About', navWork:'Experience', navWriting:'Writing', navContact:'Contact',
+    heroTag:'Research & Policy · Geneva',
+    heroH1:'Connecting <em>evidence</em><br>to decisions that<br>matter.',
+    heroLead:'I work at the intersection of climate, data, and sustainable development — helping institutions turn research into action across the Global South and the UN system.',
+    cta1:'View my work', cta2:'Download CV',
+    lblExp:'What I bring', secExpTitle:'Areas of expertise',
+    secExpSub:'Ten years across national governments, UN agencies, and civil society — spanning four continents and three languages.',
+    e1:'Government perspective', e1d:"Led technical cooperation & bilateral negotiations at Peru's national level — translating policy into institutional action.",
+    e2:'UN system perspective', e2d:'Programme officer at WMO, UN DESA, and the Collaborative — navigating multilateral mandates and inter-agency dynamics from the inside.',
+    e3:'Donor & partnership lens', e3d:'Mobilised ~USD 4M through 32 bilateral agreements with FAO, WTO, EU, and APEC — building the case that funders say yes to.',
+    e4:'Climate & resilience', e4d:"Climate services, humanitarian policy, and disaster risk reduction — from Peru's national emergency system to WMO's Latin America programme.",
+    e5:'Data & evidence', e5d:'Citizen data, statistical frameworks, and policy analysis — turning complex datasets into decisions that hold up under scrutiny.',
+    e6:'Project management', e6d:'End-to-end delivery across multi-country programmes — workplans, consultant management, workshops, and reporting under tight UN timelines.',
+    lblTimeline:'Experience', secTimelineTitle:"Where I've worked",
+    r1:'Research & Policy Analyst', n1:'Global citizen data platform feasibility, capacity building in Nepal, Colombia & Malawi, CDI Working Group co-facilitation, Global Data Festival Nairobi.',
+    r2:'Individual Contractor (Officer-in-Charge)', n2:'CLEWs integrated assessment modelling, OIC responsibilities across programme workstreams.',
+    r3:'Programme Officer P2 · Marine & Applied Climate Services', n3:'Regional coordination across Latin America & Caribbean; partnerships with OLADE, CEPAL, UNIDO; inaugural WMO Climate & Energy Newsletter.',
+    r4:'Chief, Technical Cooperation Unit', n4:'32 bilateral cooperation agreements generating ~USD 4M · Partners: FAO, WTO, EU, UNDP, APEC.',
+    r5:'Administrator, International Cooperation & Affairs', n5:"Coordinated international humanitarian assistance within Peru's National Humanitarian Network with IOM, ICRC, WFP, OCHA, UNICEF, and FAO.",
+    lblWriting:'Writing & research', secWritingTitle:'Selected outputs',
+    secWritingSub:'Reports, case studies, and editorial pieces through UN agencies and international channels.',
+    w1:'Citizen data in the age of AI — Day 0 event, Global Data Festival', w1t:'Event',
+    w2:'Eight country case studies on citizen data — Bangladesh, Colombia, Ethiopia, Mexico, Nepal, Philippines, Senegal, UK', w2t:'Research',
+    w3:'WMO Climate & Energy Newsletter — inaugural edition', w3t:'Editorial',
+    w4:'Peer review — UNEP GEO-7 & UN World Ocean Assessment III', w4t:'Review',
+    ctTitle:"Let's work together",
+    ctSub:'Open to consulting, research collaborations, and full-time roles.<br>Based in Geneva · Available globally · English · Español · Français',
+    footCopy:'© 2026 Sheilla Baldeón Aragón', footLoc:'Geneva, Switzerland'
+  },
+  fr: {
+    navAbout:'À propos', navWork:'Expérience', navWriting:'Publications', navContact:'Contact',
+    heroTag:'Recherche & Politiques · Genève',
+    heroH1:'Relier <em>les données</em><br>aux décisions qui<br>comptent.',
+    heroLead:"Je travaille à l'intersection du climat, des données et du développement durable — aidant les institutions à transformer la recherche en action pour le Sud global et le système onusien.",
+    cta1:'Voir mon travail', cta2:'Télécharger mon CV',
+    lblExp:'Ce que j\'apporte', secExpTitle:"Domaines d'expertise",
+    secExpSub:'Dix ans au sein de gouvernements nationaux, d\'agences de l\'ONU et de la société civile — sur quatre continents et en trois langues.',
+    e1:'Perspective gouvernementale', e1d:'Pilotage de la coopération technique et des négociations bilatérales au niveau national au Pérou — traduction des politiques en action institutionnelle.',
+    e2:'Perspective système ONU', e2d:"Chargée de programme à l'OMM, à l'ONU DESA et au Collaborative — navigation des mandats multilatéraux et des dynamiques inter-agences de l'intérieur.",
+    e3:'Lens bailleurs & partenariats', e3d:'Mobilisation de ~4M USD via 32 accords bilatéraux avec la FAO, l\'OMC, l\'UE et l\'APEC — construire le dossier que les bailleurs approuvent.',
+    e4:'Climat & résilience', e4d:"Services climatiques, politiques humanitaires et réduction des risques — du système national d'urgence du Pérou au programme Amérique latine de l'OMM.",
+    e5:'Données & analyse', e5d:'Données citoyennes, cadres statistiques et analyse de politiques — transformer des jeux de données complexes en décisions solides.',
+    e6:'Gestion de projet', e6d:'Pilotage de bout en bout de programmes multi-pays — plans de travail, gestion de consultants, ateliers et rapportage sous délais ONU.',
+    lblTimeline:'Expérience', secTimelineTitle:'Parcours professionnel',
+    r1:'Analyste Recherche & Politiques', n1:'Étude de faisabilité plateforme mondiale de données citoyennes, renforcement des capacités au Népal, en Colombie et au Malawi, co-facilitation Groupe de travail CDI, Global Data Festival Nairobi.',
+    r2:'Contractant individuel (Officier par intérim)', n2:'Modélisation intégrée CLEWs, responsabilités d\'intérimaire sur plusieurs axes programmatiques.',
+    r3:'Chargée de programme P2 · Services marins & climatiques appliqués', n3:"Coordination régionale en Amérique latine et Caraïbes ; partenariats avec l'OLADE, la CEPAL, l'ONUDI ; premier numéro de la newsletter OMM Climat & Énergie.",
+    r4:'Cheffe de l\'Unité de coopération technique', n4:'32 accords de coopération bilatérale générant ~4M USD · Partenaires : FAO, OMC, UE, PNUD, APEC.',
+    r5:'Administratrice, Coopération et affaires internationales', n5:"Coordination de l'assistance humanitaire internationale au sein du Réseau humanitaire national du Pérou avec l'OIM, le CICR, le PAM, l'OCHA, l'UNICEF et la FAO.",
+    lblWriting:'Publications & recherche', secWritingTitle:'Sélection de travaux',
+    secWritingSub:'Rapports, études de cas et contributions éditoriales publiés par des agences onusiennes et des canaux internationaux.',
+    w1:"Les données citoyennes à l'ère de l'IA — événement Day 0, Global Data Festival", w1t:'Événement',
+    w2:'Huit études de cas nationales sur les données citoyennes — Bangladesh, Colombie, Éthiopie, Mexique, Népal, Philippines, Sénégal, Royaume-Uni', w2t:'Recherche',
+    w3:'Newsletter OMM Climat & Énergie — édition inaugurale', w3t:'Éditorial',
+    w4:'Révision par les pairs — UNEP GEO-7 & Évaluation mondiale des océans III', w4t:'Révision',
+    ctTitle:'Travaillons ensemble',
+    ctSub:'Disponible pour du conseil, des collaborations de recherche et des postes permanents.<br>Basée à Genève · Disponible partout · English · Español · Français',
+    footCopy:'© 2026 Sheilla Baldeón Aragón', footLoc:'Genève, Suisse'
+  },
+  es: {
+    navAbout:'Sobre mí', navWork:'Experiencia', navWriting:'Publicaciones', navContact:'Contacto',
+    heroTag:'Investigación & Políticas · Ginebra',
+    heroH1:'Conectando <em>evidencia</em><br>con decisiones que<br>importan.',
+    heroLead:'Trabajo en la intersección del clima, los datos y el desarrollo sostenible — ayudando a instituciones a convertir la investigación en acción en el Sur Global y el sistema de la ONU.',
+    cta1:'Ver mi trabajo', cta2:'Descargar CV',
+    lblExp:'Lo que aporto', secExpTitle:'Áreas de expertise',
+    secExpSub:'Diez años en gobiernos nacionales, agencias de la ONU y sociedad civil — en cuatro continentes y tres idiomas.',
+    e1:'Perspectiva gubernamental', e1d:'Lideré la cooperación técnica y negociaciones bilaterales a nivel nacional en Perú — traduciendo políticas en acción institucional.',
+    e2:'Perspectiva sistema ONU', e2d:'Oficial de programa en la OMM, ONU DESA y el Collaborative — navegando mandatos multilaterales y dinámicas interagenciales desde adentro.',
+    e3:'Enfoque donantes & alianzas', e3d:'Movilicé ~USD 4M mediante 32 acuerdos bilaterales con FAO, OMC, UE y APEC — construyendo propuestas que los financiadores aprueban.',
+    e4:'Clima & resiliencia', e4d:'Servicios climáticos, políticas humanitarias y reducción del riesgo de desastres — del sistema nacional de emergencias del Perú al programa de América Latina de la OMM.',
+    e5:'Datos & evidencia', e5d:'Datos ciudadanos, marcos estadísticos y análisis de políticas — transformando conjuntos de datos complejos en decisiones sólidas.',
+    e6:'Gestión de proyectos', e6d:'Ejecución integral de programas multipaís — planes de trabajo, gestión de consultores, talleres e informes bajo plazos de la ONU.',
+    lblTimeline:'Experiencia', secTimelineTitle:'Dónde he trabajado',
+    r1:'Analista de Investigación & Políticas', n1:'Estudio de factibilidad de plataforma global de datos ciudadanos, fortalecimiento de capacidades en Nepal, Colombia y Malawi, co-facilitación del Grupo de Trabajo CDI, Global Data Festival Nairobi.',
+    r2:'Contratista Individual (Oficial en funciones)', n2:'Modelización integrada CLEWs, responsabilidades de oficial a cargo en múltiples líneas programáticas.',
+    r3:'Oficial de Programa P2 · Servicios Marinos y Climáticos Aplicados', n3:'Coordinación regional en América Latina y el Caribe; alianzas con OLADE, CEPAL, ONUDI; primera edición del boletín OMM Clima & Energía.',
+    r4:'Jefa, Unidad de Cooperación Técnica', n4:'32 acuerdos de cooperación bilateral generando ~USD 4M · Socios: FAO, OMC, UE, PNUD, APEC.',
+    r5:'Administradora, Cooperación y Asuntos Internacionales', n5:'Coordiné la asistencia humanitaria internacional en la Red Humanitaria Nacional del Perú con OIM, CICR, PMA, OCHA, UNICEF y FAO.',
+    lblWriting:'Publicaciones & investigación', secWritingTitle:'Trabajos seleccionados',
+    secWritingSub:'Informes, estudios de caso y artículos editoriales publicados a través de agencias de la ONU y canales internacionales.',
+    w1:'Los datos ciudadanos en la era de la IA — evento Day 0, Global Data Festival', w1t:'Evento',
+    w2:'Ocho estudios de caso nacionales sobre datos ciudadanos — Bangladesh, Colombia, Etiopía, México, Nepal, Filipinas, Senegal, Reino Unido', w2t:'Investigación',
+    w3:'Boletín OMM Clima & Energía — edición inaugural', w3t:'Editorial',
+    w4:'Revisión por pares — UNEP GEO-7 & Evaluación Mundial de los Océanos III', w4t:'Revisión',
+    ctTitle:'Trabajemos juntos',
+    ctSub:'Disponible para consultoría, colaboraciones de investigación y puestos permanentes.<br>Con sede en Ginebra · Disponible globalmente · English · Español · Français',
+    footCopy:'© 2026 Sheilla Baldeón Aragón', footLoc:'Ginebra, Suiza'
+  }
+};
+
+function setLang(lang) {
+  const l = txt[lang];
+  document.getElementById('nav-about').textContent = l.navAbout;
+  document.getElementById('nav-work').textContent = l.navWork;
+  document.getElementById('nav-writing').textContent = l.navWriting;
+  document.getElementById('nav-contact').textContent = l.navContact;
+  document.getElementById('hero-tag').textContent = l.heroTag;
+  document.getElementById('hero-h1').innerHTML = l.heroH1;
+  document.getElementById('hero-lead').textContent = l.heroLead;
+  document.getElementById('cta1').textContent = l.cta1;
+  document.getElementById('cta2').textContent = l.cta2;
+  document.getElementById('lbl-exp').textContent = l.lblExp;
+  document.getElementById('sec-exp-title').textContent = l.secExpTitle;
+  document.getElementById('sec-exp-sub').textContent = l.secExpSub;
+  document.getElementById('e1-name').textContent = l.e1; document.getElementById('e1-desc').textContent = l.e1d;
+  document.getElementById('e2-name').textContent = l.e2; document.getElementById('e2-desc').textContent = l.e2d;
+  document.getElementById('e3-name').textContent = l.e3; document.getElementById('e3-desc').textContent = l.e3d;
+  document.getElementById('e4-name').textContent = l.e4; document.getElementById('e4-desc').textContent = l.e4d;
+  document.getElementById('e5-name').textContent = l.e5; document.getElementById('e5-desc').textContent = l.e5d;
+  document.getElementById('e6-name').textContent = l.e6; document.getElementById('e6-desc').textContent = l.e6d;
+  document.getElementById('lbl-timeline').textContent = l.lblTimeline;
+  document.getElementById('sec-timeline-title').textContent = l.secTimelineTitle;
+  document.getElementById('r1').textContent = l.r1; document.getElementById('n1').textContent = l.n1;
+  document.getElementById('r2').textContent = l.r2; document.getElementById('n2').textContent = l.n2;
+  document.getElementById('r3').textContent = l.r3; document.getElementById('n3').textContent = l.n3;
+  document.getElementById('r4').textContent = l.r4; document.getElementById('n4').textContent = l.n4;
+  document.getElementById('r5').textContent = l.r5; document.getElementById('n5').textContent = l.n5;
+  document.getElementById('lbl-writing').textContent = l.lblWriting;
+  document.getElementById('sec-writing-title').textContent = l.secWritingTitle;
+  document.getElementById('sec-writing-sub').textContent = l.secWritingSub;
+  document.getElementById('w1').textContent = l.w1; document.getElementById('w1t').textContent = l.w1t;
+  document.getElementById('w2').textContent = l.w2; document.getElementById('w2t').textContent = l.w2t;
+  document.getElementById('w3').textContent = l.w3; document.getElementById('w3t').textContent = l.w3t;
+  document.getElementById('w4').textContent = l.w4; document.getElementById('w4t').textContent = l.w4t;
+  document.getElementById('ct-title').textContent = l.ctTitle;
+  document.getElementById('ct-sub').innerHTML = l.ctSub;
+  document.getElementById('foot-copy').textContent = l.footCopy;
+  document.getElementById('foot-loc').textContent = l.footLoc;
+  document.querySelectorAll('.lang-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0&&lang==='en')||(i===1&&lang==='fr')||(i===2&&lang==='es'));
+  });
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
